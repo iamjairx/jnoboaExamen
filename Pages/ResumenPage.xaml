@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jnoboaExamen.Pages.ResumenPage"
+             Title="Resumen"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <StackLayout Padding="25" Spacing="20">
+
+            <!-- Usuario Conectado - estilo global -->
+            <Label x:Name="lblUsuarioConectado"
+                   Style="{StaticResource ConnectedUserLabelStyle}"
+                   HorizontalOptions="End" />
+
+            <!-- Titulo RESUMEN -->
+            <Label Text="RESUMEN"
+                   Style="{StaticResource WindowTitleStyle}"
+                   TextColor="{StaticResource TitleBlueColor}"
+                   FontSize="22"
+                   HorizontalTextAlignment="Center" />
+
+            <BoxView HeightRequest="2"
+                     BackgroundColor="{StaticResource PrimaryColor}"
+                     Margin="0,0,0,5" />
+
+            <!-- GRID: 8 Filas x 2 Columnas -->
+            <Grid RowSpacing="8" ColumnSpacing="15"
+                  BackgroundColor="{StaticResource SurfaceColor}"
+                  Padding="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.5*" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Nombre:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="0" Grid.Column="1" x:Name="lblNombre"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Apellido:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="1" Grid.Column="1" x:Name="lblApellido"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Voltiamperio:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="2" Grid.Column="1" x:Name="lblVA"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Fecha:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="3" Grid.Column="1" x:Name="lblFecha"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Ciudad:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="4" Grid.Column="1" x:Name="lblCiudad"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="5" Grid.Column="0" Text="Monto Inicial:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="5" Grid.Column="1" x:Name="lblMontoInicial"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="6" Grid.Column="0" Text="Cuota Mensual:"
+                       Style="{StaticResource SummaryLabelStyle}" />
+                <Label Grid.Row="6" Grid.Column="1" x:Name="lblCuotaMensual"
+                       Style="{StaticResource SummaryValueStyle}" />
+
+                <Label Grid.Row="7" Grid.Column="0" Text="Pago Total:"
+                       Style="{StaticResource SummaryLabelStyle}"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TitleBlueColor}" />
+                <Label Grid.Row="7" Grid.Column="1" x:Name="lblPagoTotal"
+                       Style="{StaticResource SummaryValueStyle}"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TitleBlueColor}" />
+            </Grid>
+
+            <BoxView HeightRequest="1"
+                     BackgroundColor="{StaticResource PrimaryColor}"
+                     Margin="0,5" />
+
+            <Label x:Name="lblDetalleFinanciero"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondaryColor}"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap" />
+
+            <!-- Boton Cerrar Sesion -->
+            <Button Text="Cerrar Sesion"
+                    BackgroundColor="{StaticResource TitleRedColor}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="15,10"
+                    Clicked="BtnCerrarSesion_Clicked"
+                    HorizontalOptions="FillAndExpand" />
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

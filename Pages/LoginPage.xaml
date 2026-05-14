@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jnoboaExamen.Pages.LoginPage"
+             Title="Login"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <!-- Spacing 20 | Padding 25 -->
+        <StackLayout Padding="25" Spacing="20">
+
+            <!-- Logo empresa - imagen LOCAL -->
+            <Image Source="logo_uisrael.png"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   HorizontalOptions="Center"
+                   Aspect="AspectFit" />
+
+            <!-- Titulo: Color ROJO, Tamano 20, Centrado -->
+            <Label Text="DISTRIBUIDOR UPS NACIONAL"
+                   Style="{StaticResource WindowTitleStyle}"
+                   TextColor="{StaticResource TitleRedColor}"
+                   FontSize="20"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- GRID: 3 Filas x 2 Columnas -->
+            <Grid RowSpacing="10" ColumnSpacing="10"
+                  BackgroundColor="{StaticResource SurfaceColor}"
+                  Padding="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Fila 0: Cabeceras -->
+                <Label Grid.Row="0" Grid.Column="0"
+                       Text="USUARIO"
+                       Style="{StaticResource FormLabelStyle}"
+                       TextColor="{StaticResource PrimaryColor}" />
+                <Label Grid.Row="0" Grid.Column="1"
+                       Text="CONTRASENA"
+                       Style="{StaticResource FormLabelStyle}"
+                       TextColor="{StaticResource PrimaryColor}" />
+
+                <!-- Fila 1: Entradas -->
+                <Entry Grid.Row="1" Grid.Column="0"
+                       x:Name="entryUsuario"
+                       Placeholder="Ingrese usuario"
+                       Style="{StaticResource FormEntryStyle}" />
+                <Entry Grid.Row="1" Grid.Column="1"
+                       x:Name="entryContrasena"
+                       Placeholder="Contrasena"
+                       IsPassword="True"
+                       Style="{StaticResource FormEntryStyle}" />
+
+                <!-- Fila 2: Hint -->
+                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                       Text="Usuarios: estudiante2025 | uisrael | sistemas"
+                       FontSize="11"
+                       TextColor="{StaticResource TextSecondaryColor}"
+                       HorizontalTextAlignment="Center" />
+            </Grid>
+
+            <!-- Boton Iniciar Sesion - estilo global -->
+            <Button x:Name="btnIniciarSesion"
+                    Text="Iniciar Sesion"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Clicked="BtnIniciarSesion_Clicked"
+                    HorizontalOptions="FillAndExpand" />
+
+            <!-- Boton Acerca de -->
+            <Button x:Name="btnAcercaDe"
+                    Text="Acerca de"
+                    BackgroundColor="{StaticResource SecondaryColor}"
+                    TextColor="{StaticResource TextPrimaryColor}"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Padding="15,10"
+                    Clicked="BtnAcercaDe_Clicked"
+                    HorizontalOptions="FillAndExpand" />
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

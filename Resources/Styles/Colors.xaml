@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="PrimaryColor">#6200EE</Color>
+    <Color x:Key="SecondaryColor">#03DAC5</Color>
+    <Color x:Key="TitleRedColor">#D32F2F</Color>
+    <Color x:Key="TitleBlueColor">#1565C0</Color>
+    <Color x:Key="BackgroundColor">#F5F5F5</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="TextPrimaryColor">#212121</Color>
+    <Color x:Key="TextSecondaryColor">#757575</Color>
+    <Color x:Key="ButtonPrimaryColor">#6200EE</Color>
+    <Color x:Key="ButtonTextColor">#FFFFFF</Color>
+    <Color x:Key="ConnectedUserColor">#1565C0</Color>
+
+</ResourceDictionary>

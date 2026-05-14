@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jnoboaExamen.Pages.RegistroPage"
+             Title="Registro"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <StackLayout Padding="25" Spacing="20">
+
+            <!-- Usuario Conectado - estilo global -->
+            <Label x:Name="lblUsuarioConectado"
+                   Style="{StaticResource ConnectedUserLabelStyle}"
+                   HorizontalOptions="End" />
+
+            <!-- Titulo REGISTRO: Azul, Tamano 22, Centrado -->
+            <Label Text="REGISTRO"
+                   Style="{StaticResource WindowTitleStyle}"
+                   TextColor="{StaticResource TitleBlueColor}"
+                   FontSize="22"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- GRID 1: 2 Filas x 3 Columnas -->
+            <Grid RowSpacing="8" ColumnSpacing="8"
+                  BackgroundColor="{StaticResource SurfaceColor}"
+                  Padding="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Nombre"
+                       Style="{StaticResource FormLabelStyle}" />
+                <Label Grid.Row="0" Grid.Column="1" Text="Apellido"
+                       Style="{StaticResource FormLabelStyle}" />
+                <Label Grid.Row="0" Grid.Column="2" Text="Voltiamperio VA"
+                       Style="{StaticResource FormLabelStyle}" />
+
+                <Entry Grid.Row="1" Grid.Column="0"
+                       x:Name="entryNombre"
+                       Placeholder="Ingresar Nombre"
+                       Style="{StaticResource FormEntryStyle}" />
+                <Entry Grid.Row="1" Grid.Column="1"
+                       x:Name="entryApellido"
+                       Placeholder="Ingresar Apellido"
+                       Style="{StaticResource FormEntryStyle}" />
+                <Picker Grid.Row="1" Grid.Column="2"
+                        x:Name="pickerVA"
+                        Title="Seleccionar VA"
+                        BackgroundColor="{StaticResource SurfaceColor}" />
+            </Grid>
+
+            <!-- GRID 2: 4 Filas x 2 Columnas -->
+            <Grid RowSpacing="10" ColumnSpacing="10"
+                  BackgroundColor="{StaticResource SurfaceColor}"
+                  Padding="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Fecha:"
+                       Style="{StaticResource FormLabelStyle}" />
+                <DatePicker Grid.Row="0" Grid.Column="1"
+                            x:Name="datePickerFecha"
+                            Format="dd/MM/yyyy" />
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Ciudad:"
+                       Style="{StaticResource FormLabelStyle}" />
+                <Picker Grid.Row="1" Grid.Column="1"
+                        x:Name="pickerCiudad"
+                        Title="Seleccionar Ciudad" />
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Monto Inicial:"
+                       Style="{StaticResource FormLabelStyle}" />
+                <Entry Grid.Row="2" Grid.Column="1"
+                       x:Name="entryMontoInicial"
+                       Placeholder="INGRESE EL MONTO INICIAL"
+                       Keyboard="Numeric"
+                       Style="{StaticResource FormEntryStyle}" />
+
+                <Button Grid.Row="3" Grid.Column="0"
+                        Text="Calcular Pago mensual"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Clicked="BtnCalcular_Clicked"
+                        HorizontalOptions="FillAndExpand" />
+                <Entry Grid.Row="3" Grid.Column="1"
+                       x:Name="entryCuotaMensual"
+                       Placeholder="Cuota mensual:"
+                       IsReadOnly="True"
+                       BackgroundColor="#E0E0E0" />
+            </Grid>
+
+            <BoxView HeightRequest="1"
+                     BackgroundColor="{StaticResource PrimaryColor}"
+                     Margin="0,5" />
+
+            <!-- Boton Ver Resumen - FUERA del GRID -->
+            <Button x:Name="btnVerResumen"
+                    Text="Ver Resumen"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Clicked="BtnVerResumen_Clicked"
+                    HorizontalOptions="FillAndExpand" />
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
